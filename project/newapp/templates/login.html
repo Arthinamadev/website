@@ -1,0 +1,104 @@
+{% load static%}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign In</title>
+</head>
+<style>
+    /* Reset default styles */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Container box */
+.container {
+  background: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  width: 350px;
+  text-align: center;
+}
+
+/* Heading */
+.container h2 {
+  margin-bottom: 60px;
+  color: #333;
+}
+
+/* Error message */
+.error {
+  color: red;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+/* Labels */
+label {
+  display: block;
+  text-align: left;
+  margin: 10px 0 5px;
+  font-weight: bold;
+  color: #555;
+}
+
+/* Inputs */
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #0056b3;
+}
+</style>
+<body>
+
+<h2 style="padding-bottom: 350px; text-align: center;">Sign In</h2>
+
+{% if msg %}
+<p style="color:red;">{{ msg }}</p>
+{% endif %}
+
+<form action="/login_logic/" method="POST">
+    {% csrf_token %}
+
+    <label> Name</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>Email</label><br>
+    <input type="text" name="email" required><br><br>
+
+    <button type="submit">Login</button>
+</form>
+
+</body>
+</html>

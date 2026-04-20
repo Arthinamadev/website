@@ -1,0 +1,277 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'table.css' %}">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background:antiquewhite;
+}
+
+header .logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+}
+
+.call-btn {
+    background: #e14b4b;
+    padding: 8px 15px;
+    color: #fff;
+    border-radius: 5px;
+}
+#login{
+    border-radius: 5px;
+    background-color: antiquewhite;
+
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: antiquewhite;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin:100px;
+    background-color: white;
+    padding: 90px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+#customers {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+#customers th, #customers td {
+    padding: 12px 15px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+#customers thead {
+    background-color: #f4a261;
+    color: white;
+}
+
+#customers tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#customers tr:hover {
+    background-color: #f1f1f1;
+}
+
+button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#up {
+    background-color: #2a9d8f;
+    color: white;
+}
+
+#del {
+    background-color: #e76f51;
+    color: white;
+}
+
+#login {
+    background-color: #264653;
+    color: white;
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 20px;
+}
+#footer {
+  background-color:black;
+  color: white;
+  padding: 40px 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+#footer_container {
+  width: 85%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.footer-section {
+  margin-bottom: 20px;
+  min-width: 50px;
+   font-size: 18px;
+  margin-right: 15px;
+  text-decoration: none;
+}
+.footer-section p{
+  font-size: 12px;
+}
+.footer-section.services {
+  width: 30%;
+  min-width: 250px;
+}
+
+.h3-sec {
+  font-size: 20px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+
+.icon.instagram {
+  color: #E1306C;
+}
+
+.icon.whatsapp {
+  color: #25D366;
+}
+.icon.twitter{
+  color: rgb(116, 173, 226);
+}
+nav .active {
+    color: #d9534f;
+}
+</style>
+
+
+
+<body style="background-color: antiquewhite;">
+  <header>
+        <h2 class="logo">Sharmila's Salon</h2>
+
+        <nav>
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'service' %}">Services</a>
+            <a href="{% url 'contact' %}">Contact</a>
+            <a href="#" class="call-btn">+1 254 547 890</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>Members</h1>
+        <table id="customers" border="1">
+            <thead>
+                <th>Id</th>
+                <th>Name</th>
+                <th>email</th>
+                <th>phone</th>
+                <th>service</th>
+                <th>date</th>
+                <th colspan="2" id="mid">Action</th>
+            </thead>
+            <tbody>
+            {% for x in mem %}
+            <tr>
+                <td>{{x.id}}</td>
+                <td>{{x.name}}</td>
+                <td>{{x.email}}</td>
+                <td>{{x.phone}}</td>
+                <td>{{x.service}}</td>
+                <td>{{x.date}}</td>
+                <td>
+                    <a href="update/{{x.id}}"><button id="up">update</button></a>
+                </td>
+                <td>
+                    <a href="delete/{{x.id}}"><button id="del">delete</button></a>
+                </td>
+            </tr>
+            {% empty %}
+                <tr><td colspan="8">No bookings found.</td></tr>
+
+            {% endfor %}
+</tbody>
+        </table>
+        <a href="{% url 'form' %}"><button id="login">Add Member</button></a>
+        </div>
+        
+     <footer id="footer">
+  <div id="footer_container">
+    
+    <div class="footer-section">
+      <h3>Arthi's Salon</h3>
+      <h3 class="h3-sec">Follow Us</h3>
+      <a href="https://www.instagram.com" target="_blank" class="icon instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://wa.me/1234567890" target="_blank" class="icon whatsapp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+      <a href="https://twitter.me/1234567890" target="_blank" class="icon twitter">
+        <i class="fab fa-twitter"></i>
+      </a>
+    </div>
+
+    <div class="footer-section services">
+      <h3 class="h3-sec">Services</h3>
+      <p>Causal Make Up</p>
+      <p>Hair Styling</p>
+      <p>Skin Treatment</p>
+      <p>Fashion Make Up</p>
+      <p>Bridal Make Up</p>
+      <p>Professional Photoshoots</p>
+    </div>
+
+    <div class="footer-section">
+      <h3 class="h3-sec">Address</h3>
+      <p>432 8th Ave, New York, NY 10061</p>
+      <p>United States</p>
+      <h3>Email</h3>
+      <p>sharmila@salon.com</p>
+    </div>
+
+    <div class="footer-section">
+      <h3 class="h3-sec">Business Hours</h3>
+      <p>Monday: 11.00 - 8.00</p>
+      <p>Tuesday: 11.00 - 8.40</p>
+      <p>Wednesday: 11.00 - 8.20</p>
+      <p>Thursday: 11.00 - 9.00</p>
+      <p>Friday: 11.00 - 8.30</p>
+      <p>Saturday: 11.00 - 9.00</p>
+      <p>Sunday: Closed</p>
+      </div>
+<p class="copy">Copyright © 2025 | Powered by You</p>
+   
+
+  </div>
+</footer>
+
+</body>
+</html>

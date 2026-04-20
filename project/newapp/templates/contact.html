@@ -1,0 +1,230 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Sharmila's Salon</title>
+    <link rel="stylesheet" href="style.css">
+     <link rel="icon" sizes="32x32" href="{% static 'Ojj.jpeg' %}">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #f7f7f7;
+    color: #333;
+}
+
+
+header {
+    background:antiquewhite;
+    padding: 20px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+header .container {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+nav a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: #333;
+}
+
+nav .active {
+    color: #d9534f;
+}
+
+.call-btn {
+    background: #d9534f;
+    padding: 8px 16px;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+}
+
+
+.contact-title {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.contact-title h1 {
+    font-size: 32px;
+}
+
+
+.contact-section {
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    margin: auto;
+    padding: 40px 0;
+}
+
+.left-box, .right-box {
+    width: 48%;
+}
+
+.right-box form input,
+.right-box form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+}
+
+.right-box button {
+    background: #d9534f;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+footer {
+    background: #fff;
+    padding: 40px 0;
+    margin-top: 40px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    margin: auto;
+}
+
+.footer-box h3 {
+    margin-bottom: 10px;
+}
+
+.copy {
+    text-align: center;
+    padding-top: 20px;
+    font-size: 14px;
+    color: #777;
+}
+</style>
+<body>
+
+    
+    <header>
+        <div class="container">
+            <h2 class="logo">Sharmila’s Salon</h2>
+            <nav>
+                <a href="{% url 'index' %}">Home</a>
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'service' %}">Services</a>
+                <a href="{% url 'contact' %}" class="active">Contact</a>
+            </nav>
+            <button class="call-btn">Call: +1 234 567 890</button>
+        </div>
+    </header>
+
+    <!-- CONTACT TITLE -->
+    <section class="contact-title">
+        <h1>Contact Us</h1>
+    </section>
+
+    
+    <section class="contact-section" style="line-height: 30px;">
+        <div class="left-box">
+            <h2>I would love to hear from You.</h2>
+            <p>Sagittis faucibus nibh sed rhoncus...</p>
+
+            <div class="info">
+                <p>📍 425 5th Ave, New York, NY 10016, United States</p>
+                <p>📞 +1 234 567 890</p>
+                <p>✉ mail@example.com</p>
+            </div>
+        </div>
+
+        <div class="right-box">
+            <form>
+                <input type="text" placeholder="First Name">
+                <input type="text" placeholder="Last Name">
+                <input type="email" placeholder="Email Address">
+                <input type="text" placeholder="Phone Number">
+                <textarea placeholder="Message"></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3021.88979261283!2d-73.9835!3d40.7527!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQ1JzExLjciTiA3M8KwNTknMDIuNiJX!5e0!3m2!1sen!2sus!4v1700000000000"
+            width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy">
+        </iframe>
+    </section>
+
+    
+    <footer style="background-color: antiquewhite;">
+        <div class="footer-container">
+
+            <div class="footer-box">
+                <h3>Sharmila’s Salon</h3>
+                <p>Follow us:</p>
+                <div class="social">
+                    <a href="https://www.instagram.com" target="_blank" class="icon instagram" style="color: rgb(210, 35, 204);">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://wa.me/1234567890" target="_blank" class="icon whatsapp"  style="color: rgb(115, 234, 115);">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+      <a href="https://twitter.me/1234567890" target="_blank" class="icon twitter" style="color: rgb(49, 148, 228);">
+        <i class="fab fa-twitter"></i>
+      </a>
+                </div>
+            </div>
+
+            <div class="footer-box">
+                <h3>Services</h3>
+                <p>Casual Make Up</p>
+                <p>Hair Styling</p>
+                <p>Skin Treatment</p>
+                <p>Fashion Make Up</p>
+                <p>Bridal Make Up</p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Email</h3>
+                <p>mail@example.com</p>
+                <h3>Address</h3>
+                <p>425 5th Ave, NY 10016</p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Business Hours</h3>
+                <p>Monday – Closed</p>
+                <p>Tue – Fri: 11.00 - 09.00</p>
+                <p>Sat: 10.00 - 22.00</p>
+                <p>Sun: 11.00 - 09.00</p>
+            </div>
+
+        </div>
+
+        <p class="copy">Copyright © 2025 | Powered by You</p>
+    </footer>
+
+</body>
+</html>

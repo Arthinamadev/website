@@ -1,0 +1,273 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharmila's Salon - About Us</title>
+     <link rel="icon" sizes="32x32" href="{% static 'Ojj.jpeg' %}">
+    <link rel="stylesheet" href="{% static 'about.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background:antiquewhite;
+}
+
+header .logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+}
+
+.call-btn {
+    background: #e14b4b;
+    padding: 8px 15px;
+    color: #fff;
+    border-radius: 5px;
+}
+
+section {
+    padding: 60px 80px;
+}
+
+.about h1 {
+    text-align: center;
+    margin-bottom: 40px;
+    
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.row .text {
+    flex: 1;
+}
+
+.row .image img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 40px;
+}
+
+.stats div h3 {
+    font-size: 35px;
+    color: #e14b4b;
+}
+
+.stats div p {
+    text-align: center;
+}
+
+.why ul {
+    margin-top: 15px;
+}
+
+.why li {
+    margin-bottom: 8px;
+}
+
+footer {
+    background: #f3f3f3;
+    padding: 50px 80px;
+}
+
+footer h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.call-footer {
+    display: block;
+    margin: 0 auto;
+    width: fit-content;
+    background: #e14b4b;
+    padding: 10px 20px;
+    color: #fff;
+    border-radius: 5px;
+    margin-bottom: 40px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+footer h4 {
+    margin-bottom: 10px;
+}
+nav .active {
+    color: #d9534f;
+}
+</style>
+<body>
+
+    <header>
+        <h2 class="logo">Sharmila's Salon</h2>
+
+        <nav>
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'service' %}">Services</a>
+            <a href="{% url 'contact' %}">Contact</a>
+            <a href="{% url 'showdata' %}">View list</a>
+  
+            <a href="#" class="call-btn">+1 254 547 890</a>
+        </nav>
+    </header>
+
+
+    <section class="about">
+        <h1>About Us</h1>
+
+        <div class="row">
+            <div class="text" style="line-height: 30px;">
+                <h2 style="font-size: 30px;">Who are we?</h2>
+                <p ><b>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+                    Nulla unde commodi. Pariatur distinctio inventore nihil.</b>
+                </p>
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+                    Earum laboriosam deleniti similique doloribus.<br>
+                    A skilled makeup artist transforms faces into living canvases, blending colors, textures, and<br>
+techniques to enhance natural beauty or create bold, imaginative looks.
+                </p>
+            </div>
+
+            <div class="image">
+                <img src="{% static 'about.webp' %}" style="height: 300px; width: 300px;">
+            </div>
+        </div>
+    </section>
+    <section class="mission" style="background-color: antiquewhite;">
+        <div class="row">
+            <div class="image">
+                <img src="{% static 'hair.jpg' %}" style="height: 300px; width: 300px;" alt="">
+            </div>
+
+            <div class="text" style="line-height: 30px;">
+                <h2 style="font-size: 30px">Our Mission</h2>
+                <p><b>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+                    Consequatur ipsum id earum alias distinctio!</b>
+                </p>
+                A skilled makeup artist transforms faces into living canvases, blending colors, textures, and<br>
+techniques to enhance natural beauty or create bold, imaginative looks.
+            </div>
+        </div></section>
+ 
+<section class="about-stats">
+           <div class="stats" style="background-color: white;">
+            <div><h3>15</h3><p>Years in Business</p></div>
+            <div><h3>145</h3><p>Satisfied Customers</p></div>
+            <div><h3>65</h3><p>Professional Awards</p></div>
+        </div>
+    </section>
+
+    <section class="why" style="background-color: antiquewhite;">
+        <div class="row">
+            <div class="text">
+                <h3>Why Choose Us?</h3>
+                <ul>
+                    <li>High quality products used.</li>
+                    <li>Affordable pricing.</li>
+                    <li>Professional and friendly staff.</li>
+                    <li>Clean and hygienic environment.</li>
+                </ul>
+            </div>
+
+            <div class="text">
+                <h3>Our Values</h3>
+                <ul>
+                    <li>Customer satisfaction first.</li>
+                    <li>Honest and transparent service.</li>
+                    <li>Passionate beauty experts.</li>
+                    <li>Always improving quality.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <section class="book"  style="background-color: white;">
+        <div class="about-book" style="text-align: center;">
+                    <h3 style="font-size: 30px;">Call For Bookings and Appointments</h3>
+<a class="call-footer" href="tel:+1254547890">+1 254 547 890</a></div>
+</section>
+
+    <footer style="background-color: rgb(98, 95, 95); color: white;">
+        
+
+        <div class="footer-grid">
+
+            <div>
+                <h4>Sharmila's Salon</h4>
+                <p>Follow us:</p>
+                <a href="https://www.instagram.com" target="_blank" class="icon instagram" style="color: #a51386;">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://wa.me/1234567890" target="_blank" class="icon whatsapp" style="color:rgb(27, 218, 94);">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+      <a href="https://twitter.me/1234567890" target="_blank" class="icon twitter" style="color:rgb(78, 178, 241);">
+        <i class="fab fa-twitter"></i>
+      </a>
+            </div>
+
+            <div>
+                <h4>Services</h4>
+                <p>Make Up</p>
+                <p>Hair Styling</p>
+                <p>Spa</p>
+                <p>Bridal Makeup</p>
+            </div>
+
+            <div>
+                <h4>Email</h4>
+                <p>sharmila@gmail.com</p>
+
+                <h4>Address</h4>
+                <p>No 45, City Road, TN.</p>
+            </div>
+
+            <div>
+                <h4>Business Hours</h4>
+                <p>Mon–Fri: 10AM–8PM</p>
+                <p>Sat–Sun: 11AM–8PM</p>
+            </div>
+<p class="copy">Copyright © 2025 | Powered by You</p>
+        </div>
+
+    </footer>
+
+</body>
+</html>

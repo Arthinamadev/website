@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharmila Salon</title>
+    <link rel="icon" sizes="32x32" href="{% static 'Ojj.jpeg' %}">
+    <link rel="stylesheet" href="{% static 'form.css'%}">
+</head>
+<body>
+     <h2 style="text-align: center;">Book Your Makeup Session</h2>
+  <form action="{% url 'addrec' %}" method="POST">
+    {% csrf_token %}
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">Email Address:</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="phone">Phone Number:</label>
+    <input type="tel" id="phone" name="phone" required>
+
+    <label for="service">Select Service:</label>
+    <select id="service" name="service">
+      <option value="bridal">Bridal Makeup</option>
+      <option value="party">Party Makeup</option>
+      <option value="photoshoot">Photoshoot Makeup</option>
+      <option value="specialfx">Special Effects Makeup</option>
+    </select>
+
+    <label for="date">Preferred Date:</label>
+    <input type="date" id="date" name="date" required>
+
+    <label for="message">Additional Notes:</label>
+    <textarea id="message" name="message" rows="4" placeholder="Any specific requests or questions?"></textarea>
+
+    <a href="{% url 'index' %}"><button type="submit">Submit Booking</button></a> 
+
+  </form>
+    <a href="{% url 'showdata' %}" class="button1" style="margin-left: 550px; position:relative; bottom:70px;"><button type="submit">View list</button></a>
+  
+    
+</body>
+</html>
